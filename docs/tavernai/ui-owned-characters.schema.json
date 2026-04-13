@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OwnedCharactersState",
+  "type": "object",
+  "description": "用于前端UI展示“当前拥有角色”的状态结构（Step1模板）",
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "step1"
+    },
+    "protagonist": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "夏目彼方"
+        },
+        "bind_user_placeholder": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "name",
+        "bind_user_placeholder"
+      ],
+      "additionalProperties": false
+    },
+    "owned_characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "faction": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string",
+            "enum": [
+              "N",
+              "R",
+              "SR",
+              "SSR"
+            ]
+          },
+          "trust_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "unlock_source": {
+            "type": "string"
+          },
+          "is_active_companion": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "title",
+          "faction",
+          "trust_level",
+          "is_active_companion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "discovered_but_locked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unlock_hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "unlock_hint"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "protagonist",
+    "owned_characters",
+    "discovered_but_locked"
+  ],
+  "additionalProperties": false
+}
